@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <title>Kolkata Traffic Police</title>
+    <meta content="" name="description">
+
+    <meta content="" name="keywords">
+
+
+
+    @include('web-came.layout.header_css_js')
+</head>
+
+<body>
+
+    <!-- ======= Header ======= -->
+    <header id="header" class="header">
+        <div class="container-fluid container-xl align-items-center justify-content-between">
+
+            {{-- <a href="" class="logo align-items-center">
+
+                <img src="{{ $user->profile_pic }}" alt="">
+            <h1>{{ ucfirst($user->first_name) }} {{ ucfirst($user->last_name) }}</h1>
+            <h4>{{ $user->phone }}</h4>
+            </a> --}}
+
+
+
+        </div>
+    </header><!-- End Header -->
+
+    <!-- ======= Hero Section ======= -->
+    <!-- End Hero -->
+
+    <main id="main">
+
+
+
+        <section class="contact" style="padding: 6px 0;">
+
+
+
+        </section><!-- End Contact Section -->
+
+        <section class="feedback">
+            <h2>Give Feedback to : {{ ucfirst($user->first_name) }} {{ ucfirst($user->last_name) }}</h2>
+            <form action="{{ route('feedback', encodeC($user->id)) }}" method="post">
+                @csrf
+
+                <input type="hidden" name="ip" id="ip" value="">
+                <div class="app">
+                    <h3>How am I driving?<br>
+                        আমি কেমন গাড়ি চালাচ্ছি?<br>
+                        मैं कैसे गाड़ी चला रहा हूँ?</h3>
+
+
+
+                    <div class="container">
+
+
+                        <div class="item">
+                            <label for="feedback_1">
+                                <input class="radio" type="radio" name="driving_status" id="feedback_1" value="1"
+                                    required>
+                                <span>🙁</span>
+                            </label>
+                        </div>
+
+
+
+                        <div class="item">
+                            <label for="feedback_2">
+                                <input class="radio" type="radio" name="driving_status" id="feedback_2" value="2">
+                                <span>😁</span>
+                            </label>
+                        </div>
+
+                        <div class="item">
+                            <label for="feedback_3">
+                                <input class="radio" type="radio" name="driving_status" id="feedback_3" value="3">
+                                <span>😍</span>
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="app">
+                    <h3>How much you are happy with my behavior?<br>
+                        আপনি আমার ব্যবহারে কতটা খুশি?<br>
+                        आप मेरे व्यवहार से कितने खुश हैं?</h3>
+
+
+
+                    <div class="container">
+
+
+                        <div class="item">
+                            <label for="feedback2_1">
+                                <input class="radio" type="radio" name="happy_status" id="feedback2_1" value="1"
+                                    required>
+                                <span>🙁</span>
+                            </label>
+                        </div>
+
+
+
+                        <div class="item">
+                            <label for="feedback2_2">
+                                <input class="radio" type="radio" name="happy_status" id="feedback2_2" value="2">
+                                <span>😁</span>
+                            </label>
+                        </div>
+
+                        <div class="item">
+                            <label for="feedback2_3">
+                                <input class="radio" type="radio" name="happy_status" id="feedback2_3" value="3">
+                                <span>😍</span>
+                            </label>
+                        </div>
+
+                    </div>
+                    <button type="submit" class="btn btn-success  offset-5 mt-3">Submit</button>
+                </div>
+            </form>
+        </section>
+
+    </main><!-- End #main -->
+
+    <!-- ======= Footer ======= -->
+    <footer id="footer" class="footer">
+
+
+
+
+
+        <div class="container">
+            <div class="copyright">
+                &copy; Copyright <strong><span>Kolkata Traffic Police</span></strong>. All Rights Reserved
+            </div>
+
+        </div>
+    </footer><!-- End Footer -->
+
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+            class="bi bi-arrow-up-short"></i></a>
+
+    @include('web-came.layout.footer_css_js')
+
+
+    <script type="text/javascript">
+        /*$.get( "http://ipinfo.io", function ( response ) {
+            $( "#ip" ).val( response.ip );
+        }, "jsonp" );*/
+		
+		window.onload = function () {
+        var script = document.createElement("script");
+        script.type = "text/javascript";
+        script.src = "https://api.ipify.org?format=jsonp&callback=DisplayIP";
+        document.getElementsByTagName("head")[0].appendChild(script);
+    };
+    function DisplayIP(response) {
+		
+		$( "#ip" ).val( response.ip );
+        //document.getElementById("ip").innerHTML = "Your IP Address is " + response.ip;
+    }
+	
+	
+
+    </script>
+</body>
+
+</html>
